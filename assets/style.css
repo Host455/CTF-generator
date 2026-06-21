@@ -1,0 +1,315 @@
+/* ============================================
+   CYBER THEME - COMPLETE STYLESHEET
+   ============================================ */
+
+/* Global Styles */
+.stApp {
+    background-color: #0a0a0a !important;
+}
+
+/* Main Container */
+.main > div {
+    padding: 2rem;
+    border-radius: 10px;
+    border: 1px solid #00ff41;
+    background-color: rgba(0, 255, 65, 0.05);
+    box-shadow: 0 0 40px rgba(0, 255, 65, 0.1);
+    margin: 10px 0;
+}
+
+/* Headers with Glow */
+h1, h2, h3, h4, h5, h6 {
+    color: #00ff41 !important;
+    font-family: 'Courier New', monospace !important;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.5),
+                 0 0 20px rgba(0, 255, 65, 0.3),
+                 0 0 40px rgba(0, 255, 65, 0.1) !important;
+}
+
+h1 {
+    font-size: 3rem !important;
+    animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* Buttons - Cyber Style */
+.stButton > button {
+    background-color: transparent !important;
+    color: #00ff41 !important;
+    border: 2px solid #00ff41 !important;
+    font-family: 'Courier New', monospace !important;
+    font-weight: bold !important;
+    padding: 0.5rem 2rem !important;
+    transition: all 0.3s ease !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px !important;
+}
+
+.stButton > button:hover {
+    background-color: #00ff41 !important;
+    color: #0a0a0a !important;
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.4) !important;
+    transform: scale(1.02) !important;
+}
+
+.stButton > button:active {
+    transform: scale(0.98) !important;
+}
+
+/* Primary Button (Generate) */
+.stButton > button[kind="primary"] {
+    background-color: #00ff41 !important;
+    color: #0a0a0a !important;
+}
+
+.stButton > button[kind="primary"]:hover {
+    background-color: transparent !important;
+    color: #00ff41 !important;
+}
+
+/* Text Input - Cyber Style */
+.stTextInput > div > div > input {
+    background-color: rgba(0, 255, 65, 0.05) !important;
+    border: 2px solid #00ff41 !important;
+    color: #00ff41 !important;
+    font-family: 'Courier New', monospace !important;
+    border-radius: 4px !important;
+    padding: 10px 15px !important;
+}
+
+.stTextInput > div > div > input:focus {
+    border-color: #00ff41 !important;
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.2) !important;
+    outline: none !important;
+}
+
+.stTextInput > div > div > input::placeholder {
+    color: rgba(0, 255, 65, 0.4) !important;
+}
+
+/* Select Box */
+.stSelectbox > div > div {
+    background-color: rgba(0, 255, 65, 0.05) !important;
+    border: 2px solid #00ff41 !important;
+    color: #00ff41 !important;
+    border-radius: 4px !important;
+}
+
+.stSelectbox > div > div:hover {
+    border-color: #00ff41 !important;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.1) !important;
+}
+
+.stSelectbox label {
+    color: #00ff41 !important;
+    font-family: 'Courier New', monospace !important;
+}
+
+/* Metrics / Stats */
+[data-testid="metric-container"] {
+    background-color: rgba(0, 255, 65, 0.05) !important;
+    border: 1px solid #00ff41 !important;
+    padding: 1rem !important;
+    border-radius: 10px !important;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.05) !important;
+}
+
+[data-testid="metric-container"] label {
+    color: #00ff41 !important;
+    font-family: 'Courier New', monospace !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.8rem !important;
+}
+
+[data-testid="metric-container"] .stMetricValue {
+    color: #00ff41 !important;
+    font-size: 2rem !important;
+    text-shadow: 0 0 20px rgba(0, 255, 65, 0.3) !important;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background-color: #0d0d0d !important;
+    border-right: 2px solid #00ff41 !important;
+    box-shadow: 0 0 40px rgba(0, 255, 65, 0.05) !important;
+}
+
+[data-testid="stSidebar"] * {
+    color: #00ff41 !important;
+    font-family: 'Courier New', monospace !important;
+}
+
+[data-testid="stSidebar"] .stMarkdown h1 {
+    font-size: 1.8rem !important;
+}
+
+/* Progress Bar */
+[data-testid="stProgress"] > div {
+    background-color: rgba(0, 255, 65, 0.1) !important;
+    border: 1px solid #00ff41 !important;
+    border-radius: 4px !important;
+    height: 25px !important;
+}
+
+[data-testid="stProgress"] > div > div {
+    background: linear-gradient(90deg, #00ff41, #00cc33) !important;
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.3) !important;
+}
+
+/* Alerts / Messages */
+.stAlert {
+    border: 2px solid #00ff41 !important;
+    background-color: rgba(0, 255, 65, 0.1) !important;
+    border-radius: 4px !important;
+    padding: 1rem !important;
+}
+
+.stAlert > div {
+    color: #00ff41 !important;
+    font-family: 'Courier New', monospace !important;
+}
+
+.stAlert[data-baseweb="notification"] {
+    border-color: #00ff41 !important;
+}
+
+/* Success Alert */
+.stAlert[data-baseweb="notification"] .stAlertContent {
+    color: #00ff41 !important;
+}
+
+/* Error Alert */
+.stAlert[data-baseweb="notification"][kind="error"] {
+    border-color: #ff0044 !important;
+}
+
+.stAlert[data-baseweb="notification"][kind="error"] .stAlertContent {
+    color: #ff0044 !important;
+}
+
+/* Warning Alert */
+.stAlert[data-baseweb="notification"][kind="warning"] {
+    border-color: #ffd700 !important;
+}
+
+.stAlert[data-baseweb="notification"][kind="warning"] .stAlertContent {
+    color: #ffd700 !important;
+}
+
+/* Info Alert */
+.stAlert[data-baseweb="notification"][kind="info"] {
+    border-color: #00ffff !important;
+}
+
+.stAlert[data-baseweb="notification"][kind="info"] .stAlertContent {
+    color: #00ffff !important;
+}
+
+/* Horizontal Rule */
+hr {
+    border-top: 1px solid rgba(0, 255, 65, 0.3) !important;
+    margin: 2rem 0 !important;
+}
+
+/* Markdown Text */
+p, li, div {
+    color: #00ff41 !important;
+}
+
+/* Expander */
+[data-testid="stExpander"] {
+    border: 1px solid #00ff41 !important;
+    background-color: rgba(0, 255, 65, 0.05) !important;
+    border-radius: 4px !important;
+}
+
+[data-testid="stExpander"] * {
+    color: #00ff41 !important;
+}
+
+/* Tabs */
+[data-testid="stTabs"] button {
+    color: #00ff41 !important;
+    font-family: 'Courier New', monospace !important;
+}
+
+[data-testid="stTabs"] button[aria-selected="true"] {
+    background-color: rgba(0, 255, 65, 0.1) !important;
+    border-bottom: 2px solid #00ff41 !important;
+}
+
+/* Scrollbar - Cyber Style */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0a !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00ff41 !important;
+    border-radius: 4px !important;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.3) !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00cc33 !important;
+}
+
+/* Footer */
+footer {
+    color: #00ff41 !important;
+    opacity: 0.5;
+    font-size: 0.8rem;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* Blinking Cursor Effect (for future use) */
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Category Cards (if used in future) */
+.cyber-card {
+    background: rgba(0, 255, 65, 0.05);
+    border: 1px solid #00ff41;
+    padding: 20px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.cyber-card:hover {
+    background: rgba(0, 255, 65, 0.1);
+    box-shadow: 0 0 40px rgba(0, 255, 65, 0.2);
+    transform: translateY(-5px);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .main > div {
+        padding: 1rem !important;
+    }
+    
+    h1 {
+        font-size: 2rem !important;
+    }
+    
+    .stButton > button {
+        padding: 0.3rem 1rem !important;
+        font-size: 0.9rem !important;
+    }
+    
+    [data-testid="metric-container"] .stMetricValue {
+        font-size: 1.5rem !important;
+    }
+}
