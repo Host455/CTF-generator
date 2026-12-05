@@ -1,6 +1,5 @@
 import streamlit as st
 import random
-import time
 from challenges import web_challenges, crypto_challenges, forensics_challenges, binary_challenges, stego_challenges
 
 # Page configuration
@@ -15,17 +14,7 @@ st.set_page_config(
 with open('assets/style.css') as f:
     st.markdown(f'<style>{f.read()}</style>', unsafe_allow_html=True)
 
-# Initialize session state
-if 'score' not in st.session_state:
-    st.session_state.score = 0
-    st.session_state.solved = []
-    st.session_state.current_challenge = None
-    st.session_state.hint_level = 0
-    st.session_state.total_challenges = 50
-    st.session_state.feedback = None
-    st.session_state.feedback_type = None
-
-# Map categories
+# Map categories and derive progress from the challenges actually available
 category_map = {
     "🌐 Web": web_challenges,
     "🔐 Crypto": crypto_challenges,
@@ -33,6 +22,17 @@ category_map = {
     "💻 Binary": binary_challenges,
     "🖼️ Steganography": stego_challenges
 }
+available_ids = {challenge["id"] for group in category_map.values() for challenge in group}
+
+# Initialize session state; refresh totals after a challenge-set change
+if 'score' not in st.session_state:
+    st.session_state.score = 0
+    st.session_state.solved = []
+    st.session_state.current_challenge = None
+    st.session_state.hint_level = 0
+    st.session_state.feedback = None
+    st.session_state.feedback_type = None
+st.session_state.total_challenges = len(available_ids)
 
 # Sidebar
 with st.sidebar:
@@ -51,7 +51,7 @@ with st.sidebar:
     with col1:
         st.metric("Score", st.session_state.score)
     with col2:
-        solved_count = len(st.session_state.solved)
+        solved_count = len(set(st.session_state.solved) & available_ids)
         st.metric("Solved", f"{solved_count}/{st.session_state.total_challenges}")
     
     progress = (solved_count / st.session_state.total_challenges) * 100 if st.session_state.total_challenges > 0 else 0

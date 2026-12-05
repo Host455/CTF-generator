@@ -1,63 +1,55 @@
-# 💀 CTF Challenge Generator
+# CTF Challenge Generator (fork)
 
-A web-based Capture The Flag (CTF) challenge generator built with Streamlit for cybersecurity training and portfolio demonstration.
+A small Streamlit-based Capture the Flag learning app with five challenge categories and a terminal-inspired theme.
 
-🔗 **Live Demo:** https://ctf-generator.streamlit.app
+**Attribution:** This repository is a fork of [chithrasagadevan2008-lgtm/CTF-generator](https://github.com/chithrasagadevan2008-lgtm/CTF-generator). Credit for the original implementation belongs to the upstream contributors. My fork contains a development-container setup ([original contribution](https://github.com/Host455/CTF-generator/commit/e32a3bfbde20a769b02828015f55ef446fc70439)) and maintenance improvements. The latter were prepared with AI assistance.
 
----
+## What the app actually does
 
-## ✨ Features
+- Generates a challenge from one of five categories: web, cryptography, forensics, binary and steganography.
+- Provides hints and tracks solved challenges and points in the active Streamlit session.
+- Derives its progress total from the available challenge IDs (five in the current challenge set).
 
-- **5 Challenge Categories:** Web, Crypto, Forensics, Binary, Steganography
-- **Real-time Scoring** with progress tracking
-- **Hint System** (3 hints per challenge)
-- **Cyber/terminal themed UI**
-- **Docker Support**
+The project is **for local, authorized educational use**. It does not implement a production authentication system, persistent scoring database or protected flag storage. The flags are in the challenge definitions. The [upstream demo](https://ctf-generator.streamlit.app) was linked by the original project; it is not a deployment owned or verified by this fork.
 
----
+## Run locally
 
-## 🛠️ Tech Stack
-
-- Python + Streamlit
-- SQLite (session storage)
-- bcrypt (flag hashing)
-- Docker (containerization)
-
----
-
-## 🚀 Quick Start
+Requires Python 3.10+ (the development container uses Python 3.11).
 
 ```bash
-# Clone repository
-git clone https://github.com/chithrasagadevan2008-lgtm/CTF-generator.git
+git clone https://github.com/Host455/CTF-generator.git
 cd CTF-generator
+python -m venv .venv
+# Linux / macOS:
+source .venv/bin/activate
+# Windows PowerShell alternative: .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py --server.address 127.0.0.1
+```
 
-# Install dependencies
-pip install -r requirements.txt
+Use the loopback URL displayed by Streamlit. Keep the default CORS and XSRF protections enabled.
 
-# Run app
-streamlit run streamlit_app.py
+## Development container
 
-🎮 Sample Flags
-Category	Challenge	Flag
-Web	SQL Injection 101	CTF{sqli_is_ez}
-Crypto	Caesar Cipher	CTF{caesar_shift_12}
-Forensics	Hexdump Analysis	CTF{hex_dump}
-Binary	Buffer Overflow 101	CTF{buffer_overflow_basics}
-Stego	LSB Image Stego	CTF{lsb_stego_master}
+Open this fork in a supported Dev Containers environment. The configuration installs the dependencies from `requirements.txt` after creating the container, and defines port 8501 for private preview. Start the app explicitly with the launch command above; do not make the preview public.
 
-📁 Structure
-text
-ctf-generator/
-├── streamlit_app.py      # Main app
-├── requirements.txt      # Dependencies
-├── assets/style.css      # Cyber theme
-├── challenges/           # Challenge files
-│   ├── web.py
-│   ├── crypto.py
-│   ├── forensics.py
-│   ├── binary.py
-│   └── stego.py
-└── utils/                # Utilities
-    └── flag_manager.py
+## Repository structure
 
+```text
+streamlit_app.py             Application entry point
+requirements.txt             Runtime dependency
+assets/style.css             UI styling
+challenges/                  Challenge categories
+utils/flag_manager.py         Simple flag helper
+.devcontainer/devcontainer.json
+tests/test_challenges.py      Challenge data validation
+```
+
+## Validate
+
+```bash
+python -m unittest discover -s tests -v
+python -m compileall -q streamlit_app.py challenges
+```
+
+Validation: all three challenge-data tests and Python syntax checks passed during this maintenance pass. The interactive Streamlit UI was not started here; an interactive smoke test is still recommended.

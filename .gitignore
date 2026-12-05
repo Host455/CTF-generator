@@ -26,3 +26,9 @@ Thumbs.db
 # Database (if any)
 *.db
 *.sqlite
+
+# Local venv and secrets
+.venv/
+.env
+.env.*
+.streamlit/secrets.toml
